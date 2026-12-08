@@ -90,8 +90,8 @@
         </button>
         <button onclick="goToSlide(3)" id="nav-3" class="nav-tab board-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-700 hover:bg-white">
           <i class="fa-solid fa-gamepad"></i>
-          <span class="hidden lg:inline">4. Kahoot! Değerlendirme</span>
-          <span class="lg:hidden">4. Kahoot!</span>
+          <span class="hidden lg:inline">4. Kahoot! &amp; Değerlendirme</span>
+          <span class="lg:hidden">4. Değerlendirme</span>
         </button>
       </nav>
 
@@ -113,71 +113,112 @@
   <!-- ANA İÇERİK ALANI -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col justify-center">
 
-    <!-- SAYFA 1: GİRİZGAH (VERİ & ANALİZ TARTIŞMASI) + PROBLEM & HEDEFİMİZ -->
+    <!-- SAYFA 1: GİRİZGAH + BÜYÜK PROBLEM KUTUSU + HEDEFİMİZ -->
     <section id="slide-0" class="slide-panel active flex-col gap-5">
       
-      <!-- ÜST GİRİZGAH KARTI: VERİ NEDİR & NASIL ANALİZ EDİLİR? (SINIF İÇİ TARTIŞMA) -->
+      <!-- ÜST GİRİZGAH KARTI: VERİ NEDİR & NASIL ANALİZ EDİLİR? -->
       <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full">
             <i class="fa-solid fa-comments text-amber-600"></i>
             DERS BAŞLANGICI • SINIFÇA TARTIŞALIM
           </div>
-          <span class="text-xs font-bold text-slate-500">Veri Okuryazarlığı Temel Kavramlar</span>
+          <span class="text-xs font-bold text-slate-500">Cevapları görmek için sorulara tıklayın</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Tartışma 1: Veri Nedir? -->
-          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <!-- Tartışma 1 -->
+          <div onclick="toggleDiscussAnswer(1)" class="board-btn cursor-pointer bg-amber-50/70 hover:bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2 text-amber-800 font-extrabold text-sm sm:text-base mb-1">
-                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs shrink-0">?</span>
-                <span>1. Veri Nedir?</span>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 text-amber-800 font-extrabold text-sm sm:text-base">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs shrink-0">?</span>
+                  <span>1. Veri Nedir?</span>
+                </div>
+                <span id="discuss-badge-1" class="text-[11px] font-extrabold bg-amber-200/80 text-amber-950 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> Cevabı Gör
+                </span>
               </div>
               <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 “Günlük hayatta etrafımızdan topladığımız ham sayılar, gözlemler ve yanıtlar ne işe yarar?”
               </p>
             </div>
-            <div class="text-xs font-semibold text-amber-950 bg-white/80 px-3 py-1.5 rounded-xl border border-amber-200/70">
-              <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> <strong>Kavram:</strong> Tek başına dağınık duran ölçüm ve bilgilere <strong>veri</strong> denir (Örn: her öğrencinin ekran saati).
+            <div id="discuss-ans-1" class="hidden text-xs font-semibold text-amber-950 bg-white px-3 py-2.5 rounded-xl border border-amber-300 shadow-xs leading-relaxed">
+              <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> <strong>Cevap:</strong> Tek başına dağınık duran ölçüm ve bilgilere <strong>veri</strong> denir (Örn: sınıftaki her öğrencinin günlük ekran saati).
             </div>
           </div>
 
-          <!-- Tartışma 2: Veriyi Nasıl Düzenler ve Analiz Ederiz? -->
-          <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <!-- Tartışma 2 -->
+          <div onclick="toggleDiscussAnswer(2)" class="board-btn cursor-pointer bg-sky-50/70 hover:bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2 text-sky-800 font-extrabold text-sm sm:text-base mb-1">
-                <span class="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center text-xs shrink-0">?</span>
-                <span>2. Veriyi Nasıl Analiz Ederiz?</span>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 text-sky-800 font-extrabold text-sm sm:text-base">
+                  <span class="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center text-xs shrink-0">?</span>
+                  <span>2. Veriyi Nasıl Analiz Ederiz?</span>
+                </div>
+                <span id="discuss-badge-2" class="text-[11px] font-extrabold bg-sky-200/80 text-sky-950 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> Cevabı Gör
+                </span>
               </div>
               <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 “30 kişinin söylediği karışık sayılara bakarak sınıfın genel durumunu tek bakışta nasıl anlayabiliriz?”
               </p>
             </div>
-            <div class="text-xs font-semibold text-sky-950 bg-white/80 px-3 py-1.5 rounded-xl border border-sky-200/70">
-              <i class="fa-solid fa-magnifying-glass-chart text-sky-600 mr-1"></i> <strong>Kavram:</strong> Tabloya sıralama, <strong>Ortalama</strong>, <strong>Tepe Değer</strong> ve <strong>Veri Aralığı</strong> bulma, <strong>Grafik</strong> çizme.
+            <div id="discuss-ans-2" class="hidden text-xs font-semibold text-sky-950 bg-white px-3 py-2.5 rounded-xl border border-sky-300 shadow-xs leading-relaxed">
+              <i class="fa-solid fa-magnifying-glass-chart text-sky-600 mr-1"></i> <strong>Cevap (3 Adımda Analiz):</strong><br>
+              • <strong>1. Düzenle:</strong> Dağınık sayıları tabloya sırala.<br>
+              • <strong>2. Hesapla:</strong> <em>Ortalama</em>, <em>Tepe Değer</em> ve <em>Veri Aralığını</em> bul.<br>
+              • <strong>3. Görselleştir:</strong> Sütun grafiği çizerek yoğunluğu tek bakışta gör.
             </div>
           </div>
 
-          <!-- Tartışma 3: Neden Analiz Yaparız? -->
-          <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <!-- Tartışma 3 -->
+          <div onclick="toggleDiscussAnswer(3)" class="board-btn cursor-pointer bg-indigo-50/70 hover:bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2 text-indigo-800 font-extrabold text-sm sm:text-base mb-1">
-                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0">?</span>
-                <span>3. Bilgisayar ve Matematik Neden Birlikte?</span>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 text-indigo-800 font-extrabold text-sm sm:text-base">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0">?</span>
+                  <span>3. Bilgisayar ve Matematik Neden Birlikte?</span>
+                </div>
+                <span id="discuss-badge-3" class="text-[11px] font-extrabold bg-indigo-200/80 text-indigo-950 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> Cevabı Gör
+                </span>
               </div>
               <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 “Verileri analiz ettikten sonra elimize geçen sonuç bizim hangi kararımızı etkiler?”
               </p>
             </div>
-            <div class="text-xs font-semibold text-indigo-950 bg-white/80 px-3 py-1.5 rounded-xl border border-indigo-200/70">
-              <i class="fa-solid fa-check-double text-indigo-600 mr-1"></i> <strong>Kavram:</strong> Matematik mantığı kurar, Excel hızla hesaplar; biz de tahminle değil <strong>kanıtla karar</strong> alırız.
+            <div id="discuss-ans-3" class="hidden text-xs font-semibold text-indigo-950 bg-white px-3 py-2.5 rounded-xl border border-indigo-300 shadow-xs leading-relaxed">
+              <i class="fa-solid fa-check-double text-indigo-600 mr-1"></i> <strong>Cevap:</strong> Matematik mantığı kurar, Excel saniyeler içinde hesaplar; biz de tahminle değil <strong>kanıtla karar</strong> alırız.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ANA PROBLEM & HEDEFİMİZ KARTI -->
+      <!-- HEDEFİMİZ ÖNCESİNDE TEK CÜMLE PROBLEM + SONUÇ SORUSU -->
+      <div class="bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-rose-300/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white text-rose-600 flex items-center justify-center shrink-0 text-3xl sm:text-4xl shadow-lg">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <span class="inline-block bg-black/25 text-amber-200 font-extrabold text-xs sm:text-sm tracking-widest uppercase px-3.5 py-1 rounded-full mb-2">
+              🚨 DERS PROBLEMİMİZ
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight text-white">
+              “Okulumuzda ders dışı ekran süresi hızla artıyor.”
+            </h2>
+          </div>
+        </div>
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-5 py-4 shrink-0 self-stretch lg:self-center flex flex-col justify-center max-w-md">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-200">SONUÇ SORUMUZ</span>
+          <span class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5 leading-snug">
+            “Sınıfımızın ekran süresi ne durumda ve bunun sonucunda hangi kararı almalıyız?”
+          </span>
+        </div>
+      </div>
+
+      <!-- ANA DETAY & HEDEFİMİZ KARTI -->
       <div class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
         
         <!-- Sol Açıklama -->
@@ -187,12 +228,12 @@
             REHBERLİK VE BİLİŞİM KULÜBÜ ÇAĞRISI
           </div>
           
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-            Ekran Süremizi Dengede Tutalım!
-          </h2>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+            Ekran Süremizi Ölçelim ve Dengede Tutalım!
+          </h3>
           
           <p class="text-base sm:text-xl text-slate-700 leading-relaxed font-medium">
-            Okulumuzun Rehberlik ve Bilişim Kulübü, öğrencilerin ders dışı günlük ekran sürelerinin uyku ve kitap okuma alışkanlıklarını nasıl etkilediğini araştırıyor. Sınıf olarak <span class="text-indigo-700 font-extrabold underline decoration-indigo-300 decoration-4">dün okul dışında kaç saat ekran başında kaldığımızı</span> tespit edip analiz edeceğiz.
+            Sınıf olarak <span class="text-indigo-700 font-extrabold underline decoration-indigo-300 decoration-4">dün okul dışında kaç saat ekran başında kaldığımızı</span> tespit edip verilerle analiz edeceğiz.
           </p>
 
           <!-- Dijital Denge ve Uyku Odak Kartları -->
@@ -202,7 +243,7 @@
                 <i class="fa-solid fa-scale-balanced"></i>
               </div>
               <div>
-                <h3 class="font-extrabold text-sky-950 text-base sm:text-lg">Sağlıklı Dijital Denge</h3>
+                <h4 class="font-extrabold text-sky-950 text-base sm:text-lg">Sağlıklı Dijital Denge</h4>
                 <p class="text-sky-900 text-sm sm:text-base font-medium">Ders dışı eğlence amaçlı ekran süresi günde <strong>en fazla 2 saat</strong> olmalı.</p>
               </div>
             </div>
@@ -212,7 +253,7 @@
                 <i class="fa-solid fa-book-open-reader"></i>
               </div>
               <div>
-                <h3 class="font-extrabold text-indigo-950 text-base sm:text-lg">Kaliteli Zaman</h3>
+                <h4 class="font-extrabold text-indigo-950 text-base sm:text-lg">Kaliteli Zaman</h4>
                 <p class="text-indigo-900 text-sm sm:text-base font-medium">Aşırı ekran yerine <strong>uyku, spor ve kitap okuma</strong> alışkanlığı.</p>
               </div>
             </div>
@@ -407,11 +448,8 @@
               <button onclick="toggleGoogleFormPanel()" id="gform-toggle-btn" class="board-btn px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1 shadow">
                 <i class="fa-brands fa-google"></i> Form Bağla
               </button>
-              <button onclick="addExcelRow()" class="board-btn px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1">
-                <i class="fa-solid fa-plus"></i> Satır
-              </button>
-              <button onclick="loadSampleData()" class="board-btn px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-1">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Örnek
+              <button onclick="addExcelRow()" class="board-btn px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1 shadow">
+                <i class="fa-solid fa-plus"></i> Satır Ekle
               </button>
               <button onclick="resetData()" class="board-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1">
                 <i class="fa-solid fa-eraser"></i> Temizle
@@ -419,7 +457,7 @@
             </div>
           </div>
 
-          <!-- AÇILIR GOOGLE FORM / E-TABLO CANLI BAĞLANTI PANELİ (Sadece Canlı Aktarma) -->
+          <!-- AÇILIR GOOGLE FORM / E-TABLO CANLI BAĞLANTI PANELİ -->
           <div id="gform-panel" class="hidden bg-purple-50 border-b-2 border-purple-200 p-3.5 flex flex-col gap-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-purple-900 uppercase tracking-wide flex items-center gap-1.5">
@@ -613,8 +651,10 @@
       </div>
     </section>
 
-    <!-- SAYFA 4: KAHOOT! İLE DEĞERLENDİRME -->
+    <!-- SAYFA 4: KAHOOT! VE ÇIKIŞ KARTI / ÖZ DEĞERLENDİRME -->
     <section id="slide-3" class="slide-panel flex-col gap-6">
+      
+      <!-- ÜST BÖLÜM: KAHOOT! YARIŞMASI -->
       <div class="bg-gradient-to-br from-[#25076b] via-[#38128c] to-[#46178f] text-white rounded-3xl shadow-xl p-6 sm:p-8 border-2 border-purple-400/30">
         
         <!-- Kahoot Üst Bilgi Şeridi -->
@@ -624,9 +664,9 @@
               Kahoot!
             </div>
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">DERS SONU ÖLÇME &amp; DEĞERLENDİRME</span>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">ETKİLEŞİMLİ BİLGİ YARIŞMASI</span>
               <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-                Dijital Denge &amp; Veri Analizi Bilgi Yarışması
+                Dijital Denge &amp; Veri Analizi Yarışması
               </h2>
             </div>
           </div>
@@ -733,6 +773,109 @@
         </div>
 
       </div>
+
+      <!-- ALT BÖLÜM: ÇIKIŞ KARTI SORULARI & SINIFÇA ÖZ DEĞERLENDİRME -->
+      <div class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs sm:text-sm font-extrabold text-amber-700 uppercase tracking-wider">DERS SONU YANSITMA</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+              Çıkış Kartı Soruları &amp; Öz Değerlendirme
+            </h3>
+          </div>
+          <span class="px-4 py-2 rounded-2xl bg-indigo-100 text-indigo-900 font-extrabold text-xs sm:text-sm">
+            <i class="fa-solid fa-award mr-1.5 text-indigo-600"></i>Öğrenme Kontrolü
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Sol: 2 Çıkış Kartı Sorusu -->
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="inline-flex items-center gap-2 bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-4">
+                <i class="fa-solid fa-comment-dots"></i> ÇIKIŞ KARTI SORULARI
+              </div>
+              <h4 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+                Cümleleri Kendi Bulgularınla Tamamla:
+              </h4>
+
+              <div class="flex flex-col gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-sm">
+                  <span class="text-xs font-extrabold text-sky-700 uppercase">1. Grafik Yorumu</span>
+                  <p class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                    “Bugün ekran süresi grafiğinde en dikkatimi çeken şey...”
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-sm">
+                  <span class="text-xs font-extrabold text-amber-700 uppercase">2. Ortalama ve Tepe Değer Karşılaştırması</span>
+                  <p class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                    “Tabloda ortalama yerine Tepe Değere baksaydım kararım...”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-sm font-bold text-sky-900 bg-sky-100/80 px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-circle-info mr-1.5"></i> Öğrenciler yanıtlarını sözlü veya küçük çıkış kağıtlarıyla paylaşır.
+            </div>
+          </div>
+
+          <!-- Sağ: Tahtada Tıklanarak İşaretlenebilen 3 Öz Değerlendirme Maddesi -->
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="inline-flex items-center gap-2 bg-indigo-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-4">
+                <i class="fa-solid fa-hand"></i> SINIFÇA ÖZ DEĞERLENDİRME
+              </div>
+              <h4 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+                Kendini Değerlendir (Tıkla &amp; İşaretle)
+              </h4>
+              <p class="text-sm sm:text-base text-slate-600 font-medium mb-4">
+                Başardığımız her adımı tahtada dokunarak işaretleyelim:
+              </p>
+
+              <div class="flex flex-col gap-3.5" id="self-eval-list">
+                <button onclick="toggleCheck(this)" class="board-btn w-full text-left bg-white hover:bg-indigo-100/60 border-2 border-indigo-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                  <div class="check-box w-9 h-9 rounded-xl border-2 border-indigo-500 flex items-center justify-center text-white bg-white shrink-0 transition-colors">
+                    <i class="fa-solid fa-check text-lg"></i>
+                  </div>
+                  <span class="text-base sm:text-lg font-bold text-slate-900">
+                    1. Günlük ekran süresi verilerini Excel tablosuna düzenleyebilirim.
+                  </span>
+                </button>
+
+                <button onclick="toggleCheck(this)" class="board-btn w-full text-left bg-white hover:bg-indigo-100/60 border-2 border-indigo-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                  <div class="check-box w-9 h-9 rounded-xl border-2 border-indigo-500 flex items-center justify-center text-white bg-white shrink-0 transition-colors">
+                    <i class="fa-solid fa-check text-lg"></i>
+                  </div>
+                  <span class="text-base sm:text-lg font-bold text-slate-900">
+                    2. Formülle sınıf ortalamasını, Tepe Değeri ve veri aralığını bulabilirim.
+                  </span>
+                </button>
+
+                <button onclick="toggleCheck(this)" class="board-btn w-full text-left bg-white hover:bg-indigo-100/60 border-2 border-indigo-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                  <div class="check-box w-9 h-9 rounded-xl border-2 border-indigo-500 flex items-center justify-center text-white bg-white shrink-0 transition-colors">
+                    <i class="fa-solid fa-check text-lg"></i>
+                  </div>
+                  <span class="text-base sm:text-lg font-bold text-slate-900">
+                    3. Sütun grafiğini okuyarak Dijital Denge için karar verebilirim.
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-amber-100 border border-amber-300 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="text-sm sm:text-base font-extrabold text-amber-950">
+                Tebrikler! Verileri topladınız, hesapladınız ve dijital dengenizi koruyacak kararı aldınız.
+              </div>
+              <i class="fa-solid fa-trophy text-2xl text-amber-600 shrink-0"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -798,6 +941,21 @@
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
     });
+
+    // --- GİRİZGAH TARTIŞMA KARTLARI AÇ/KAPAT ---
+    function toggleDiscussAnswer(id) {
+      const ansEl = document.getElementById(`discuss-ans-${id}`);
+      const badgeEl = document.getElementById(`discuss-badge-${id}`);
+      const isHidden = ansEl.classList.contains('hidden');
+
+      if (isHidden) {
+        ansEl.classList.remove('hidden');
+        badgeEl.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Gizle';
+      } else {
+        ansEl.classList.add('hidden');
+        badgeEl.innerHTML = '<i class="fa-solid fa-eye"></i> Cevabı Gör';
+      }
+    }
 
     // --- 20 DAKİKALIK DERS SAYACI ---
     let timeRemaining = 20 * 60;
@@ -1125,7 +1283,14 @@
       const nextNum = excelRows.length + 1;
       excelRows.push({ name: `Öğrenci ${nextNum}`, value: '' });
       renderExcelGrid();
+      inspectCell(`B${nextNum + 1}`, 'Yeni satır eklendi (Ekran süresi girin)');
       updateDashboard();
+      setTimeout(() => {
+        const newInput = document.querySelector(`input[data-row-index="${nextNum - 1}"]`);
+        if (newInput) {
+          newInput.focus();
+        }
+      }, 20);
     }
 
     function resetData() {
@@ -1135,17 +1300,6 @@
       }));
       renderExcelGrid();
       inspectCell('B2', 'Tablo temizlendi. B2 hücresine ekran süresi (saat) girebilirsiniz.');
-      updateDashboard();
-    }
-
-    function loadSampleData() {
-      const sampleValues = [2, 3, 1, 4, 2, 3, 5, 2, 3, 1, 4, 3, 2, 6, 3, 2, 4, 1, 3, 2, 5, 3, 2, 3];
-      excelRows = sampleValues.map((val, idx) => ({
-        name: `Öğrenci ${idx + 1}`,
-        value: String(val)
-      }));
-      renderExcelGrid();
-      inspectCell('B2:B25', '=ORTALAMA(B2:B25)');
       updateDashboard();
     }
 
@@ -1417,6 +1571,21 @@
       document.getElementById('kahoot-podium-box').classList.remove('flex');
       document.getElementById('kahoot-quiz-box').classList.remove('hidden');
       renderKahootQuestion();
+    }
+
+    // --- ÖZ DEĞERLENDİRME İŞARETLEME ---
+    function toggleCheck(btn) {
+      const box = btn.querySelector('.check-box');
+      const isChecked = box.classList.contains('bg-indigo-600');
+      if (isChecked) {
+        box.classList.remove('bg-indigo-600');
+        box.classList.add('bg-white');
+        btn.classList.remove('border-indigo-500', 'bg-indigo-50');
+      } else {
+        box.classList.remove('bg-white');
+        box.classList.add('bg-indigo-600');
+        btn.classList.add('border-indigo-500', 'bg-indigo-50');
+      }
     }
 
     // Başlangıç Kurulumu
